@@ -77,13 +77,21 @@
         r = Math.sqrt(rhs);
       const nice = Number.isInteger(r);
       const lines = [
-        `<i>x</i><sup>2</sup> + ${b}<i>x</i> = ${k}`,
-        `<i>x</i><sup>2</sup> + ${half}<i>x</i> + ${half}<i>x</i> = ${k} <span class="why">막대를 반으로</span>`,
-        `L자 모양: 모서리 하나가 비었어 (${half} × ${half})`,
-        `<i>x</i><sup>2</sup> + ${b}<i>x</i> + <b class="c">${sq}</b> = ${k} + <b class="c">${sq}</b> <span class="why">양쪽에 똑같이 더해야 등식 유지</span>`,
-        `(<i>x</i> + ${half})<sup>2</sup> = ${rhs} → <i>x</i> + ${half} = ±${nice ? r : '√' + rhs} → <i>x</i> = ${nice ? `${M.fmt(r - half)} 또는 ${M.fmt(-r - half)}` : `−${half} ± √${rhs}`}`,
+        [`<i>x</i><sup>2</sup> + ${b}<i>x</i> = ${k}`, '정사각형 + 막대 = ' + k],
+        [`<i>x</i><sup>2</sup> + ${half}<i>x</i> + ${half}<i>x</i> = ${k}`, '막대를 반으로'],
+        [`<i>x</i><sup>2</sup> + ${half}<i>x</i> + ${half}<i>x</i> + ▢ = ${k} + ▢`, `L자 모양: 모서리 하나(${half} × ${half})가 비었어`],
+        [`<i>x</i><sup>2</sup> + ${b}<i>x</i> + <b class="c">${sq}</b> = ${k} + <b class="c">${sq}</b>`, '양쪽에 똑같이 더해야 등식 유지'],
+        [`(<i>x</i> + ${half})<sup>2</sup> = ${rhs}`, `한 변이 x + ${half}인 정사각형`],
+        [`<i>x</i> + ${half} = ±${nice ? r : '√' + rhs}`, '제곱해서 ' + rhs + '이 되는 수는 두 개'],
+        [`<i>x</i> = ${nice ? `${M.fmt(r - half)}, ${M.fmt(-r - half)}` : `−${half} ± √${rhs}`}`, '답!'],
       ];
-      eq.replaceChildren(...lines.slice(0, step + 1).map((l, i) => h('li', { class: i === step ? 'now' : '', html: l })));
+      const shown = step < 4 ? step + 1 : lines.length;
+      eq.replaceChildren(
+        ...lines.slice(0, shown).map(([m, why], i) =>
+          h('li', { class: i === shown - 1 || (step >= 4 && i >= 4) ? 'now' : '' }, h('span', { class: 'eqline', html: m }), h('span', { class: 'why' }, why))
+        )
+      );
+      requestAnimationFrame(() => M.fitFormulas(eq));
       next.textContent = LABELS[step];
       next.disabled = step >= 4;
       if (step >= 4) note.innerHTML = '그림에서는 길이라서 양수 답만 보이지만, 방정식은 음수 답도 성립해. 대입해서 확인해 봐! <br>방금 한 “빈 모서리 채우기”가 근의 공식의 핵심이야.';
@@ -209,6 +217,7 @@
       list.replaceChildren(...lines.slice(0, n).map(([f, why], i) => h('li', { class: i === n - 1 ? 'now' : '' }, h('div', { class: 'formula', html: f }), h('p', { class: 'why' }, why))));
       nextBtn.disabled = n >= lines.length;
       finale.hidden = n < lines.length;
+      requestAnimationFrame(() => (M.fitFormulas(list), M.fitFormulas(finale)));
     };
     nextBtn.addEventListener('click', () => ((n = Math.min(lines.length, n + 1)), draw()));
     again.addEventListener('click', () => ((n = 1), draw()));

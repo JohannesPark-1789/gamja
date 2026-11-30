@@ -13,10 +13,10 @@
   const BADGE_NAME = Object.fromEntries(M.BADGES);
 
   /* ───────── 토스트 ───────── */
-  M.toast = (msg) => {
+  M.toast = (msg, mood = 'cheer') => {
     let box = document.getElementById('toast');
     if (!box) document.body.append((box = h('div', { id: 'toast', role: 'status', 'aria-live': 'polite' })));
-    box.textContent = msg;
+    box.replaceChildren(M.potato(mood, 40), h('span', null, msg));
     box.classList.add('show');
     clearTimeout(box._t);
     box._t = setTimeout(() => box.classList.remove('show'), 2600);
@@ -34,6 +34,7 @@
     const meta = M.conceptMeta(id);
     const def = M.concepts[id];
     const rec = M.progress.get(id);
+    M.markStudied();
     let step = Math.max(0, M.STEPS.findIndex(([k]) => k === stepKey));
     if (!stepKey) step = rec.step || 0;
 
@@ -42,9 +43,14 @@
       rec,
       award(b) {
         if (M.progress.award(id, b)) {
-          M.toast(`‘${BADGE_NAME[b]}’ 배지를 받았어!`);
+          M.toast(`${M.NAME}아, ‘${BADGE_NAME[b]}’ 배지 획득!`);
+          M.confetti(60);
           refreshBadges();
-          if (M.BADGES.every(([k]) => rec.badges[k])) setTimeout(() => M.toast(`${meta.title} 완전 정복! 개념 지도에 별이 켜졌어.`), 2800);
+          if (M.BADGES.every(([k]) => rec.badges[k]))
+            setTimeout(() => {
+              M.toast(`${meta.title} 완전 정복! 개념 지도에 별이 켜졌어.`);
+              M.confetti(160);
+            }, 2800);
         }
       },
       save(k, v) {
@@ -109,7 +115,9 @@
         goal = s.goal;
         s.render(body, ctx);
       }
-      stage.replaceChildren(h('div', { class: 'stage-head' }, h('span', { class: 'stage-no' }, `${step + 1} / 6`), h('h2', null, name), h('p', { class: 'goal' }, goal)), body);
+      const mood = { hook: 'think', concrete: 'happy', pictorial: 'happy', abstract: 'think', teach: 'happy', apply: 'cheer' }[key];
+      stage.replaceChildren(h('div', { class: 'stage-head' }, h('div', null, h('span', { class: 'stage-no' }, `${step + 1} / 6`), h('h2', null, name)), M.say(goal, mood, 'goal')), body);
+      M.polish(stage);
       if (!quiet) stage.scrollIntoView({ block: 'start', behavior: M.reducedMotion() ? 'auto' : 'smooth' });
     }
     show(step, true);
@@ -126,8 +134,10 @@
     return Number(s);
   };
 
+  const PRAISE = ['정답! 역시 서현이야', '맞았어! 감자가 박수 치는 중', '딱 맞았어!', '완벽해! 이유까지 알고 푼 거지?', '정답! 머리가 반짝반짝'];
   M.renderProblems = (root, problems, ctx) => {
     const solved = ctx.rec.solved;
+    let combo = 0;
     const checkBadges = () => {
       for (const b of ['calc', 'apply']) {
         const ps = problems.filter((p) => p.badge === b);
@@ -149,19 +159,29 @@
       let tries = 0;
       const fb = h('p', { class: 'feedback', 'aria-live': 'polite' });
       const card = h('article', { class: 'problem' + (solved[p.id] ? ' solved' : '') }, h('div', { class: 'q' }, h('span', { class: 'qn' }, n), h('span', { html: p.q })));
-      const done = (ok, picked) => {
+      const done = (ok, ev) => {
         tries++;
         if (ok) {
+          const fresh = !solved[p.id];
           solved[p.id] = true;
           card.classList.add('solved');
           fb.className = 'feedback ok';
           fb.innerHTML = '맞았어! ' + (p.why || '');
+          if (fresh) {
+            combo = tries === 1 ? combo + 1 : 0;
+            const r = ev && ev.currentTarget ? ev.currentTarget.getBoundingClientRect() : null;
+            M.confetti(28, r ? { x: r.left + r.width / 2, y: r.top } : null);
+            M.toast(combo >= 3 ? `${combo}문제 연속 한 번에 정답! 감자도 놀랐어` : PRAISE[(Math.random() * PRAISE.length) | 0]);
+          }
           M.progress.touch(ctx.id);
           checkBadges();
         } else {
+          combo = 0;
           fb.className = 'feedback no';
           fb.innerHTML = tries >= 2 && p.why ? '풀이: ' + p.why : '다시 생각해 봐. ' + (p.hint ? '힌트: ' + p.hint : '');
+          if (tries === 1) M.toast('괜찮아, 틀려야 배우는 거야. 한 번 더!', 'oops');
         }
+        M.keepMath(fb);
       };
       if (p.type === 'choice') {
         const opts = h(
@@ -177,7 +197,7 @@
                 onclick: (e) => {
                   opts.querySelectorAll('.opt').forEach((b) => b.classList.remove('picked'));
                   e.currentTarget.classList.add('picked');
-                  done(i === p.answer);
+                  done(i === p.answer, e);
                 },
               }
             )
@@ -193,7 +213,7 @@
             fb.textContent = '숫자로 적어 줘. 분수는 3/4, 음수는 -2 처럼.';
             return;
           }
-          done(Math.abs(v - p.answer) <= (p.tol ?? 0.01));
+          done(Math.abs(v - p.answer) <= (p.tol ?? 0.01), { currentTarget: input });
         };
         input.addEventListener('keydown', (e) => e.key === 'Enter' && go());
         card.append(h('div', { class: 'ans-row' }, input, p.unit ? h('span', { class: 'unit' }, p.unit) : null, h('button', { class: 'btn primary', type: 'button', onclick: go }, '확인')));
@@ -219,7 +239,12 @@
     drawIdeas();
 
     const log = h('div', { class: 'chat', 'aria-live': 'polite' });
-    const bubble = (who, text) => log.append(h('div', { class: 'bubble ' + who }, h('span', { class: 'who' }, who === 'me' ? '나' : '튜터'), h('p', null, text)));
+    const bubble = (who, text) =>
+      log.append(
+        who === 'me'
+          ? h('div', { class: 'bubble me' }, h('span', { class: 'who' }, M.NAME), h('p', null, text))
+          : h('div', { class: 'bubble tutor' }, h('span', { class: 'avatar' }, M.potato('happy', 40)), h('div', null, h('span', { class: 'who' }, '감자 튜터'), h('p', null, text)))
+      );
     st.turns.forEach((t) => bubble(t.role === 'user' ? 'me' : 'tutor', t.text));
 
     const input = h('textarea', { id: 'teach-' + ctx.id, rows: 5, placeholder: teach.starter || '나는 이렇게 생각해. 왜냐하면…' });
@@ -285,15 +310,15 @@
       sendBtn.disabled = true;
       bubble('me', text);
       input.value = '';
-      status.textContent = '튜터가 읽고 생각하는 중…';
+      status.textContent = '감자 튜터가 읽고 생각하는 중…';
       const history = st.turns.map((t) => `${t.role === 'user' ? '학생' : '튜터'}: ${t.text}`).join('\n');
       const prompt = [
-        `너는 한국 중학교 3학년 학생을 가르치는 다정한 수학 튜터야. 주제: "${meta.title}" (${meta.formula}).`,
+        `너는 "감자 튜터"야. 한국 중학교 3학년 ${M.NAME}에게 수학을 가르치는 다정하고 유쾌한 감자 캐릭터야. 주제: "${meta.title}" (${meta.formula}).`,
         `학생은 이 공식이 "왜" 성립하는지 자기 말로 설명하는 연습을 하고 있어. 질문: ${teach.prompt}`,
         '규칙:',
         '- 정답이나 완성된 설명을 대신 말해주지 마. 대신 학생이 스스로 떠올리게 질문해.',
         '- 학생 말에서 맞는 부분을 구체적으로 짚어 칭찬해. 틀린 부분이 있으면 부드럽게 반례나 질문으로 알려줘.',
-        '- 반말로 친근하게, 피드백과 질문을 합쳐 4문장 이내.',
+        `- ${M.NAME}의 이름을 가끔 불러 주고, 반말로 친근하고 재밌게. 피드백과 질문을 합쳐 4문장 이내.`,
         '- 학생이 핵심 아이디어를 "자기 말로" 담았을 때만 covered에 넣어. 단어만 나열했으면 넣지 마. 표현은 달라도 의미가 맞으면 인정해.',
         '핵심 아이디어(번호: 내용):',
         teach.keyIdeas.map((t, i) => `${i}: ${t}`).join('\n'),
@@ -315,6 +340,7 @@
         drawIdeas();
         persist();
         status.textContent = newly.length ? `새 핵심 아이디어 ${newly.length}개 발견!` : '';
+        if (newly.length) M.confetti(30);
         finishIfDone();
       } catch (e) {
         const code = e && e.code;

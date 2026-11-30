@@ -9,6 +9,16 @@
     return !!r && M.BADGES.every(([k]) => r.badges[k]);
   }
 
+  function greeting(nextUp) {
+    const s = M.streak();
+    const hr = new Date().getHours();
+    const hi = hr < 12 ? '좋은 아침' : hr < 18 ? '안녕' : '오늘도 수고했어';
+    const lines = [`${M.NAME}아, ${hi}!`];
+    if (s >= 2) lines.push(`벌써 <b>${s}일 연속</b>이야. 감자가 감동했어.`);
+    lines.push(nextUp ? `오늘은 <b>${nextUp.title}</b> 어때? 왜 그런지 같이 알아내 보자.` : '이 레벨에서 열린 개념은 다 정복했어! 다음 개념을 기다려 줘.');
+    return lines.join('<br>');
+  }
+
   function renderMap() {
     const lvN = M.progress.data.level || START_LEVEL;
     const lv = M.levels[lvN - 1];
@@ -59,8 +69,19 @@
       h(
         'header',
         { class: 'home-head' },
-        h('h1', null, '수학 개념 노트'),
-        h('p', { class: 'tagline' }, '공식을 외우지 말고, 왜 그런지 손으로 만지고 눈으로 보고 내 말로 설명하기.')
+        h('div', { class: 'brand' }, h('h1', null, `${M.NAME} 수학`), h('p', { class: 'tagline' }, '외우지 말고, 왜 그런지 알아내기.')),
+        h(
+          'div',
+          { class: 'hero-say' },
+          M.say(greeting(nextUp), M.streak() >= 2 ? 'cheer' : 'happy', 'hero'),
+          h(
+            'div',
+            { class: 'stats' },
+            h('div', { class: 'stat' }, h('b', null, M.streak()), h('span', null, '일 연속')),
+            h('div', { class: 'stat' }, h('b', null, M.totalBadges()), h('span', null, '배지')),
+            h('div', { class: 'stat' }, h('b', null, M.levels.reduce((n, L) => n + L.items.filter((it) => isDone(it.id)).length, 0)), h('span', null, '정복한 공식'))
+          )
+        )
       ),
       chips,
       h(
@@ -90,6 +111,7 @@
         h('p', { class: 'muted' }, '배지 4개(계산·그림·설명·응용)를 모두 모으면 그 개념은 정복!')
       )
     );
+    M.polish(app);
   }
 
   function route() {
