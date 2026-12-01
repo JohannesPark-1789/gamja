@@ -14,7 +14,7 @@
     const hr = new Date().getHours();
     const hi = hr < 12 ? '좋은 아침' : hr < 18 ? '안녕' : '오늘도 수고했어';
     const lines = [`${M.NAME}아, ${hi}!`];
-    if (s >= 2) lines.push(`벌써 <b>${s}일 연속</b>이야. 감자가 감동했어.`);
+    if (s >= 2) lines.push(`벌써 <b>${s}일 연속</b>이야. 감자가 꼬리를 막 흔들어.`);
     lines.push(nextUp ? `오늘은 <b>${nextUp.title}</b> 어때? 왜 그런지 같이 알아내 보자.` : '이 레벨에서 열린 개념은 다 정복했어! 다음 개념을 기다려 줘.');
     return lines.join('<br>');
   }
@@ -69,10 +69,11 @@
       h(
         'header',
         { class: 'home-head' },
-        h('div', { class: 'brand' }, h('h1', null, `${M.NAME} 수학`), h('p', { class: 'tagline' }, '외우지 말고, 왜 그런지 알아내기.')),
+        h('figure', { class: 'family' }, h('img', { src: 'img/family.jpg', alt: '아빠와 서현이, 그리고 감자', width: 640, height: 624 })),
         h(
           'div',
           { class: 'hero-say' },
+          h('div', { class: 'brand' }, h('h1', null, `${M.NAME} 수학`), h('p', { class: 'tagline' }, '외우지 말고, 왜 그런지 알아내기.')),
           M.say(greeting(nextUp), M.streak() >= 2 ? 'cheer' : 'happy', 'hero'),
           h(
             'div',

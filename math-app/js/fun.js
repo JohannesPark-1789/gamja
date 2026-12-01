@@ -4,47 +4,21 @@
 
   M.NAME = '서현';
 
-  /* ───────── 감자 캐릭터 ─────────
-     진짜 감자 캐릭터 이미지가 생기면 아래에 기분별 이미지 경로를 넣으면 된다.
-     예: M.MASCOT_IMG = { happy: 'img/potato-happy.png', cheer: 'img/potato-cheer.png', think: ..., oops: ... }
-     하나만 있으면 { happy: 'img/potato.png' } 처럼 넣어도 모든 기분에 그 이미지를 쓴다. */
-  M.MASCOT_IMG = null;
-
-  const MOUTH = {
-    happy: 'M40 70 Q50 79 60 70',
-    cheer: 'M39 67 Q50 84 61 67 Z',
-    think: 'M46 72 Q50 69 54 72',
-    oops: 'M40 74 Q45 69 50 74 Q55 79 60 74',
+  /* ───────── 감자 (포메라니안) ─────────
+     img/gamja.png = 가족 그림에서 오려 낸 감자. 기분은 움직임과 작은 그림(? 별 땀방울)으로 표현한다. */
+  M.MASCOT_IMG = 'img/gamja.png';
+  const DECO = {
+    think: '<svg viewBox="0 0 20 28" class="deco q"><path d="M5 9 Q5 3 10 3 Q16 3 15 9 Q14 13 10 14 L10 18"/><circle cx="10" cy="24" r="1.8"/></svg>',
+    cheer: '<svg viewBox="0 0 24 24" class="deco star"><path d="M12 2 L14.6 8.8 L22 9.2 L16.2 13.8 L18.2 21 L12 17 L5.8 21 L7.8 13.8 L2 9.2 L9.4 8.8 Z"/></svg>',
+    oops: '<svg viewBox="0 0 16 22" class="deco drop"><path d="M8 2 Q14 12 12 16 Q8 22 4 16 Q2 12 8 2 Z"/></svg>',
   };
-  M.potato = (mood = 'happy', size = 64) => {
-    if (M.MASCOT_IMG) {
-      const src = M.MASCOT_IMG[mood] || M.MASCOT_IMG.happy || Object.values(M.MASCOT_IMG)[0];
-      return h('img', { class: 'potato img mood-' + mood, src, alt: '감자', width: size, height: size });
-    }
-    const eyeY = mood === 'think' ? 50 : 54;
-    const eyes =
-      mood === 'cheer'
-        ? [s('path', { d: 'M33 55 Q38 49 43 55', class: 'pt-line' }), s('path', { d: 'M57 55 Q62 49 67 55', class: 'pt-line' })]
-        : [s('circle', { cx: 38, cy: eyeY, r: 4.2, class: 'pt-eye' }), s('circle', { cx: 62, cy: eyeY, r: 4.2, class: 'pt-eye' }), s('circle', { cx: 39.3, cy: eyeY - 1.4, r: 1.3, class: 'pt-shine' }), s('circle', { cx: 63.3, cy: eyeY - 1.4, r: 1.3, class: 'pt-shine' })];
-    return s(
-      'svg',
-      { viewBox: '0 0 100 100', width: size, height: size, class: 'potato mood-' + mood, role: 'img', 'aria-label': '감자' },
-      // 새싹
-      s('path', { d: 'M50 17 Q47 8 39 7 Q42 15 50 17 Q53 6 62 5 Q59 14 50 17', class: 'pt-sprout' }),
-      // 몸통
-      s('path', { d: 'M50 15 C73 13 88 31 88 55 C88 79 72 93 50 93 C27 93 12 80 13 56 C14 31 28 17 50 15 Z', class: 'pt-body' }),
-      s('ellipse', { cx: 27, cy: 40, rx: 3, ry: 2, class: 'pt-spot' }),
-      s('ellipse', { cx: 72, cy: 78, rx: 3.5, ry: 2.2, class: 'pt-spot' }),
-      s('ellipse', { cx: 76, cy: 34, rx: 2.2, ry: 1.6, class: 'pt-spot' }),
-      // 볼
-      s('ellipse', { cx: 29, cy: 66, rx: 6, ry: 3.6, class: 'pt-cheek' }),
-      s('ellipse', { cx: 71, cy: 66, rx: 6, ry: 3.6, class: 'pt-cheek' }),
-      ...eyes,
-      s('path', { d: MOUTH[mood] || MOUTH.happy, class: mood === 'cheer' ? 'pt-mouth open' : 'pt-mouth' }),
-      mood === 'oops' ? s('path', { d: 'M80 30 Q84 38 80 41 Q76 38 80 30 Z', class: 'pt-sweat' }) : null,
-      mood === 'think' ? s('g', { class: 'pt-think' }, s('circle', { cx: 86, cy: 18, r: 3 }), s('circle', { cx: 93, cy: 9, r: 4.5 })) : null
+  M.potato = (mood = 'happy', size = 64) =>
+    h(
+      'span',
+      { class: 'potato mood-' + mood, style: { width: size + 'px', height: size + 'px' } },
+      h('img', { src: M.MASCOT_IMG, alt: '감자', draggable: 'false' }),
+      DECO[mood] ? h('span', { class: 'deco-wrap', html: DECO[mood] }) : null
     );
-  };
 
   /** 감자가 말풍선으로 말하기 */
   M.say = (text, mood = 'happy', cls = '') =>

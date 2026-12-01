@@ -134,7 +134,7 @@
     return Number(s);
   };
 
-  const PRAISE = ['정답! 역시 서현이야', '맞았어! 감자가 박수 치는 중', '딱 맞았어!', '완벽해! 이유까지 알고 푼 거지?', '정답! 머리가 반짝반짝'];
+  const PRAISE = ['정답! 역시 서현이야', '맞았어! 감자가 꼬리 흔드는 중', '딱 맞았어!', '완벽해! 이유까지 알고 푼 거지?', '정답! 머리가 반짝반짝'];
   M.renderProblems = (root, problems, ctx) => {
     const solved = ctx.rec.solved;
     let combo = 0;
@@ -158,7 +158,7 @@
     function problemCard(p, n) {
       let tries = 0;
       const fb = h('p', { class: 'feedback', 'aria-live': 'polite' });
-      const card = h('article', { class: 'problem' + (solved[p.id] ? ' solved' : '') }, h('div', { class: 'q' }, h('span', { class: 'qn' }, n), h('span', { html: p.q })));
+      const card = h('article', { class: 'problem' + (solved[p.id] ? ' solved' : '') }, h('div', { class: 'ptext' }, h('span', { class: 'qn' }, n), h('span', { html: p.q })));
       const done = (ok, ev) => {
         tries++;
         if (ok) {
@@ -171,7 +171,7 @@
             combo = tries === 1 ? combo + 1 : 0;
             const r = ev && ev.currentTarget ? ev.currentTarget.getBoundingClientRect() : null;
             M.confetti(28, r ? { x: r.left + r.width / 2, y: r.top } : null);
-            M.toast(combo >= 3 ? `${combo}문제 연속 한 번에 정답! 감자도 놀랐어` : PRAISE[(Math.random() * PRAISE.length) | 0]);
+            M.toast(combo >= 3 ? `${combo}문제 연속 한 번에 정답! 감자가 깡충깡충` : PRAISE[(Math.random() * PRAISE.length) | 0]);
           }
           M.progress.touch(ctx.id);
           checkBadges();
@@ -313,7 +313,7 @@
       status.textContent = '감자 튜터가 읽고 생각하는 중…';
       const history = st.turns.map((t) => `${t.role === 'user' ? '학생' : '튜터'}: ${t.text}`).join('\n');
       const prompt = [
-        `너는 "감자 튜터"야. 한국 중학교 3학년 ${M.NAME}에게 수학을 가르치는 다정하고 유쾌한 감자 캐릭터야. 주제: "${meta.title}" (${meta.formula}).`,
+        `너는 "감자 튜터"야. ${M.NAME}네 집 포메라니안 강아지 감자가 튜터가 된 캐릭터로, 한국 중학교 3학년 ${M.NAME}에게 수학을 가르쳐. 다정하고 유쾌하게, 가끔 강아지다운 말투(멍!)도 살짝. 주제: "${meta.title}" (${meta.formula}).`,
         `학생은 이 공식이 "왜" 성립하는지 자기 말로 설명하는 연습을 하고 있어. 질문: ${teach.prompt}`,
         '규칙:',
         '- 정답이나 완성된 설명을 대신 말해주지 마. 대신 학생이 스스로 떠올리게 질문해.',
