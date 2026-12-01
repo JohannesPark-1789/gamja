@@ -48,7 +48,7 @@
           refreshBadges();
           if (M.BADGES.every(([k]) => rec.badges[k]))
             setTimeout(() => {
-              M.toast(`${meta.title} 완전 정복! 개념 지도에 별이 켜졌어.`);
+              M.toast(`${meta.title} 완전 정복! 개념 지도에 별이 켜졌어.`, 'stamp');
               M.confetti(160);
             }, 2800);
         }
@@ -115,7 +115,7 @@
         goal = s.goal;
         s.render(body, ctx);
       }
-      const mood = { hook: 'think', concrete: 'happy', pictorial: 'happy', abstract: 'think', teach: 'happy', apply: 'cheer' }[key];
+      const mood = { hook: 'think', concrete: 'explore', pictorial: 'explore', abstract: 'think', teach: 'listen', apply: 'cheer' }[key];
       stage.replaceChildren(h('div', { class: 'stage-head' }, h('div', null, h('span', { class: 'stage-no' }, `${step + 1} / 6`), h('h2', null, name)), M.say(goal, mood, 'goal')), body);
       M.polish(stage);
       if (!quiet) stage.scrollIntoView({ block: 'start', behavior: M.reducedMotion() ? 'auto' : 'smooth' });
@@ -243,7 +243,7 @@
       log.append(
         who === 'me'
           ? h('div', { class: 'bubble me' }, h('span', { class: 'who' }, M.NAME), h('p', null, text))
-          : h('div', { class: 'bubble tutor' }, h('span', { class: 'avatar' }, M.potato('happy', 40)), h('div', null, h('span', { class: 'who' }, '감자 튜터'), h('p', null, text)))
+          : h('div', { class: 'bubble tutor' }, h('span', { class: 'avatar' }, M.potato('listen', 44)), h('div', null, h('span', { class: 'who' }, '감자 튜터'), h('p', null, text)))
       );
     st.turns.forEach((t) => bubble(t.role === 'user' ? 'me' : 'tutor', t.text));
 

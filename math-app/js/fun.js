@@ -5,19 +5,23 @@
   M.NAME = '서현';
 
   /* ───────── 감자 (포메라니안) ─────────
-     img/gamja.png = 가족 그림에서 오려 낸 감자. 기분은 움직임과 작은 그림(? 별 땀방울)으로 표현한다. */
-  M.MASCOT_IMG = 'img/gamja.png';
-  const DECO = {
-    think: '<svg viewBox="0 0 20 28" class="deco q"><path d="M5 9 Q5 3 10 3 Q16 3 15 9 Q14 13 10 14 L10 18"/><circle cx="10" cy="24" r="1.8"/></svg>',
-    cheer: '<svg viewBox="0 0 24 24" class="deco star"><path d="M12 2 L14.6 8.8 L22 9.2 L16.2 13.8 L18.2 21 L12 17 L5.8 21 L7.8 13.8 L2 9.2 L9.4 8.8 Z"/></svg>',
-    oops: '<svg viewBox="0 0 16 22" class="deco drop"><path d="M8 2 Q14 12 12 16 Q8 22 4 16 Q2 12 8 2 Z"/></svg>',
+     기분별 그림은 img/gamja-*.png (감자 스티커에 색연필 질감을 입힌 것). 표정 외의 기분은 움직임으로 표현한다. */
+  /* 기분별 감자 그림 (원본 스티커에 색연필 질감을 입힌 것) */
+  M.MASCOT = {
+    hello: 'img/gamja-idea.png', // 손 흔들며 인사, 전구
+    happy: 'img/gamja-idea.png',
+    think: 'img/gamja-think.png', // 돋보기로 살펴보기
+    oops: 'img/gamja-think.png', // 다시 살펴보자
+    explore: 'img/gamja-explore.png', // 그림책 들고 탐험
+    listen: 'img/gamja-listen.png', // 헤드폰: 설명을 듣는 중
+    cheer: 'img/gamja-star.png', // 별을 가방에 쏙
+    stamp: 'img/gamja-stamp.png', // 달력에 도장 쾅
   };
   M.potato = (mood = 'happy', size = 64) =>
     h(
       'span',
       { class: 'potato mood-' + mood, style: { width: size + 'px', height: size + 'px' } },
-      h('img', { src: M.MASCOT_IMG, alt: '감자', draggable: 'false' }),
-      DECO[mood] ? h('span', { class: 'deco-wrap', html: DECO[mood] }) : null
+      h('img', { src: M.MASCOT[mood] || M.MASCOT.happy, alt: '감자', draggable: 'false' })
     );
 
   /** 감자가 말풍선으로 말하기 */
