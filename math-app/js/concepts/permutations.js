@@ -48,7 +48,7 @@
   /** n개 중 r개 조합 (사전순) */
   const combos = (n, r, start = 0) => (r === 0 ? [[]] : Array.from({ length: n - start }, (_, i) => start + i).flatMap((i) => combos(n, r - 1, i + 1).map((c) => [i, ...c])));
   const perms = (arr) => (arr.length <= 1 ? [arr] : arr.flatMap((x, i) => perms([...arr.slice(0, i), ...arr.slice(i + 1)]).map((p) => [x, ...p])));
-  const scoop = (x, y, f, r = 9) => [s('circle', { cx: x, cy: y, r, class: 'pm-sc pm-f' + f }), s('text', { x, y: y + 4, 'text-anchor': 'middle', class: 'pm-sl' }, FL[f][0])];
+  const scoop = (x, y, f, r = 9) => [s('circle', { cx: x, cy: y, r, class: 'pm-sc pm-f' + f }), s('text', { x, y: y + r * 0.4, 'text-anchor': 'middle', class: 'pm-sl', style: r > 12 ? 'font-size:15px' : null }, FL[f][0])];
   /** 한 줄에 조합 하나: 순서 바꾼 것들 + 화살표 + 컵 */
   const orderingRow = (cmb, y, opt = {}) => {
     const r = cmb.length;
@@ -78,22 +78,22 @@
   function hook(el, ctx) {
     const svg = s(
       'svg',
-      { viewBox: '0 0 360 200', class: 'illus pm-hook', role: 'img', 'aria-label': '세 가지 맛을 담은 컵과 3단 콘' },
+      { viewBox: '0 0 360 222', class: 'illus pm-hook', role: 'img', 'aria-label': '세 가지 맛을 담은 컵과 3단 콘' },
       // 컵
       s('path', { d: 'M40 110 h110 l-14 70 h-82 Z', class: 'pm-cup' }),
       scoop(68, 98, 0, 18),
       scoop(122, 98, 2, 18),
       scoop(95, 78, 3, 18),
-      s('text', { x: 95, y: 30, 'text-anchor': 'middle' }, '컵: 섞여 있어'),
+      s('text', { x: 95, y: 212, 'text-anchor': 'middle' }, '컵: 순서 상관없음'),
       // 콘
       s('path', { d: 'M240 120 h56 l-28 72 Z', class: 'pm-cone' }),
       scoop(268, 106, 0, 18),
       scoop(268, 72, 2, 18),
       scoop(268, 38, 3, 18),
-      s('text', { x: 315, y: 112, class: 'small-lbl' }, '1층'),
-      s('text', { x: 315, y: 78, class: 'small-lbl' }, '2층'),
-      s('text', { x: 315, y: 44, class: 'small-lbl' }, '3층'),
-      s('text', { x: 222, y: 30, 'text-anchor': 'end' }, '콘: 순서가 있어')
+      s('text', { x: 315, y: 112, class: 'pm-seatlbl' }, '1층'),
+      s('text', { x: 315, y: 78, class: 'pm-seatlbl' }, '2층'),
+      s('text', { x: 315, y: 44, class: 'pm-seatlbl' }, '3층'),
+      s('text', { x: 268, y: 212, 'text-anchor': 'middle' }, '콘: 순서가 있어')
     );
     el.append(
       h('p', { class: 'lead' }, '아이스크림 가게에 맛이 5가지 있어. 서로 다른 맛 3개를 고르는데, 컵에 담으면 섞여서 순서가 상관없고, 콘에 3단으로 쌓으면 아래부터 순서가 보여.'),

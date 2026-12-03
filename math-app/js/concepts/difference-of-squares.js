@@ -234,7 +234,7 @@
     const X = (v) => W / 2 + (v - m) * k;
 
     const S = 150,
-      dk = 8,
+      dk = 6,
       O = 20;
     const box = s('svg', { viewBox: `0 0 ${O + S + 9 * dk + 50} ${O + S + 9 * dk + 28}`, role: 'img', 'aria-label': '정사각형 m×m과 직사각형 (m+d)×(m−d) 비교 (차이를 크게 그림)' });
     const eq = h('div', { class: 'readout' });
@@ -270,8 +270,8 @@
         D > 0 ? s('rect', { x: O + S, y: O + S, width: D, height: D, class: 'ds-pc cut' }) : '',
         T(O + (S + D) / 2, O + D + (S - D) / 2 + 6, `${m + d} × ${m - d}`, 'c'),
         s('text', { x: O + S / 2, y: O - 6, class: 'ds-cap', 'text-anchor': 'middle' }, `점선 = ${m} × ${m}`),
-        s('text', { x: O, y: O + S + 9 * dk + 20, class: 'ds-cap', style: D > 0 ? 'fill:var(--B);font-weight:700' : '' }, D > 0 ? `위 띠를 옆에 세우면 주황 ${d}² = ${d * d}이 남아서 빠져` : '두 수가 같으면 정사각형 그대로'),
-        s('text', { x: O + S + 9 * dk + 46, y: O + S + 9 * dk + 20, class: 'ds-cap', 'text-anchor': 'end' }, '(차이는 크게 그림)')
+        s('text', { x: O, y: O + S + 9 * dk + 20, class: 'ds-cap', style: D > 0 ? 'fill:var(--B);font-weight:700' : '' }, D > 0 ? `위 띠를 옆에 세우면 주황 ${d}² = ${d * d}만큼 모자라` : '두 수가 같으면 정사각형 그대로'),
+        s('text', { x: O + S + 9 * dk + 46, y: O - 6, class: 'ds-cap', 'text-anchor': 'end' }, '(차이는 크게 그림)')
       );
 
       const P = (m + d) * (m - d);
@@ -301,7 +301,7 @@
 
     el.append(
       h('p', { class: 'lead' }, '두 수가 가운데 수에서 똑같이 떨어져 있으면, 곱셈이 아주 쉬워져. 점을 끌어 거리를 바꾸고, 슬라이더로 가운데 수를 바꿔 봐.'),
-      h('figure', { class: 'fig' }, nl),
+      h('figure', { class: 'fig', style: { maxWidth: '480px', width: '100%', justifySelf: 'center' } }, nl),
       h('div', { class: 'split' }, h('figure', { class: 'fig' }, box), h('div', { class: 'controls' }, mission, sm, eq))
     );
     draw();

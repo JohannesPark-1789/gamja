@@ -304,7 +304,7 @@
       s('text', { x: P.X(3) + 6, y: P.Y(0) - 12, class: 'vi-lbl b', 'data-sym': 'sum prod' }, 'β = 3'),
       s('text', { x: P.X(1) + 6, y: 18, class: 'vi-lbl hi', 'data-sym': 'sum bco' }, 'x = 1'),
       s('circle', { cx: P.X(0), cy: P.Y(-3), r: 7, class: 'vi-yint hl', 'data-sym': 'prod cco' }),
-      s('text', { x: P.X(0) - 12, y: P.Y(-3) + 5, class: 'vi-lbl c', 'text-anchor': 'end', 'data-sym': 'prod cco' }, 'c = −3'),
+      s('text', { x: P.X(0) - 14, y: P.Y(-3) - 8, class: 'vi-lbl c', 'text-anchor': 'end', 'data-sym': 'prod cco' }, 'c = −3'),
       s('text', { x: P.X(2.4), y: P.Y(-3.6), class: 'vi-lbl m', 'data-sym': 'bco cco' }, 'x² − 2x − 3')
     );
     const note = h('p', { class: 'sym-note' }, '공식의 부분을 눌러 봐. 예시는 x² − 2x − 3 = 0 (근 −1, 3).');
@@ -322,7 +322,7 @@
 
     const lines = [
       ['<i>ax</i><sup>2</sup> + <i>bx</i> + <i>c</i> = <i>a</i>(<i>x</i> − <i>α</i>)(<i>x</i> − <i>β</i>)', '두 근이 α, β이면 이렇게 인수분해돼 (만지기 단계의 넓이 모형).'],
-      ['<i>a</i>(<i>x</i> − <i>α</i>)(<i>x</i> − <i>β</i>) = <i>ax</i><sup>2</sup> − <i>a</i>(<i>α</i> + <i>β</i>)<i>x</i> + <i>aαβ</i>', '오른쪽을 펼쳐.'],
+      ['= <i>ax</i><sup>2</sup> − <i>a</i>(<i>α</i> + <i>β</i>)<i>x</i> + <i>aαβ</i>', '오른쪽 a(x − α)(x − β)를 펼쳐.'],
       ['<i>b</i> = −<i>a</i>(<i>α</i> + <i>β</i>), &nbsp; <i>c</i> = <i>aαβ</i>', '양쪽은 같은 식이니까 같은 차수끼리 계수가 같아야 해.'],
       [`<i>α</i> + <i>β</i> = −${frac('<i>b</i>', '<i>a</i>')}, &nbsp; <i>αβ</i> = ${frac('<i>c</i>', '<i>a</i>')}`, 'a로 나누면 완성!'],
     ];
