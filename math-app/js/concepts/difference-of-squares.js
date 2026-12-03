@@ -45,16 +45,16 @@
       h('p', { class: 'lead' }, '감자 간식이 한 봉지에 48개씩, 52봉지 있어. 모두 몇 개일까? 계산기 없이 10초 안에!'),
       h(
         'figure',
-        { class: 'fig', style: { maxWidth: '360px' } },
+        { class: 'fig', style: { maxWidth: '400px' } },
         s(
           'svg',
-          { viewBox: '0 0 300 178', class: 'illus', role: 'img', 'aria-label': '50×50 정사각형과 52×48 직사각형을 겹친 그림' },
+          { viewBox: '0 0 340 178', class: 'illus', role: 'img', 'aria-label': '50×50 정사각형과 52×48 직사각형을 겹친 그림' },
           s('rect', { x: 40, y: 30, width: S, height: S, class: 'ds-pc ghost' }),
           s('rect', { x: 40, y: 30 + 2 * k, width: S + 2 * k, height: S - 2 * k, class: 'ds-pc c', style: 'opacity:.8' }),
           s('text', { x: 40 + S / 2, y: 22, class: 'ds-cap', 'text-anchor': 'middle' }, '점선: 50 × 50'),
           s('text', { x: 40 + (S + 2 * k) / 2, y: 30 + 2 * k + (S - 2 * k) / 2 + 6, class: 'ds-t c' }, '52 × 48'),
-          s('text', { x: 200, y: 100, class: 'ds-cap' }, '(차이를 크게 그렸어)'),
-          s('text', { x: 200, y: 124, class: 'ds-cap' }, '어느 쪽이 더 넓을까?')
+          s('text', { x: 190, y: 100, class: 'ds-cap' }, '(차이를 크게 그렸어)'),
+          s('text', { x: 190, y: 124, class: 'ds-cap' }, '어느 쪽이 더 넓을까?')
         )
       ),
       h('p', null, '52는 50보다 2 크고, 48은 50보다 2 작아. 하나는 늘고 하나는 줄었으니까 50 × 50이랑 똑같을까?')

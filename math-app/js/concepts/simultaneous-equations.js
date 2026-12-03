@@ -78,11 +78,11 @@
     const B = ['A', 'A', 'P', 'P', 'P'],
       Aitems = ['A', 'A', 'P'];
     const START = [26, 16],
-      SLOT = [26, 184];
+      SLOT = [26, 192];
     let pos = [...START],
       snapped = false,
       done = false;
-    const svg = s('svg', { viewBox: '0 0 360 344', role: 'img', 'aria-label': '영수증 ①을 끌어 영수증 ② 아래에 놓아 빼는 퍼즐' });
+    const svg = s('svg', { viewBox: '0 0 360 352', role: 'img', 'aria-label': '영수증 ①을 끌어 영수증 ② 아래에 놓아 빼는 퍼즐' });
     const base = s('g'),
       top = s('g', { class: 'se-drag' }),
       result = s('g');
@@ -106,11 +106,11 @@
         result,
         snapped
           ? [
-              s('line', { x1: 8, x2: 356, y1: 256, y2: 256, class: 'se-rule' }),
-              pear(26 + 30 + 2 * 38, 292),
-              pear(26 + 30 + 3 * 38, 292),
-              s('text', { x: 344, y: 300, class: 'se-res' }, '= 3,200원'),
-              s('text', { x: 26, y: 334, class: 'se-cap' }, '같은 것끼리 지우면 배 2개만 남아'),
+              s('line', { x1: 8, x2: 356, y1: 264, y2: 264, class: 'se-rule' }),
+              pear(26 + 30 + 2 * 38, 300),
+              pear(26 + 30 + 3 * 38, 300),
+              s('text', { x: 344, y: 308, class: 'se-res' }, '= 3,200원'),
+              s('text', { x: 26, y: 342, class: 'se-cap' }, '같은 것끼리 지우면 배 2개만 남아'),
             ]
           : []
       );
@@ -125,7 +125,7 @@
       onStart: (p) => (off = [p.x - pos[0], p.y - pos[1]]),
       onMove: (p) => {
         if (snapped) return;
-        pos = [M.clamp(p.x - off[0], 0, 30), M.clamp(p.y - off[1], 6, 276)];
+        pos = [M.clamp(p.x - off[0], 0, 30), M.clamp(p.y - off[1], 6, 284)];
         draw();
       },
       onEnd: async () => {
