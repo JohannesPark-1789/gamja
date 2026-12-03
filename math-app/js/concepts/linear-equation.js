@@ -3,6 +3,7 @@
   const { h, s } = M;
 
   const CSS = `
+.lin-q[hidden] { display: none; }
 .lin-beam { stroke: var(--ink); stroke-width: 6; stroke-linecap: round; }
 .lin-stand { fill: var(--line); stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
 .lin-pivot { fill: var(--hi); stroke: var(--card); stroke-width: 2; }
@@ -175,7 +176,7 @@
     const divBtn = h('button', { class: 'btn primary', type: 'button', hidden: true }, '똑같이 나누기');
     const undoBtn = h('button', { class: 'btn ghost', type: 'button' }, '되돌리기');
     const resetBtn = h('button', { class: 'btn ghost', type: 'button' }, '처음부터');
-    const q = h('div', { class: 'checkpoint', hidden: true });
+    const q = h('div', { class: 'checkpoint lin-q', hidden: true });
     let angle = 0;
     const weigh = (arr) => arr.reduce((t, it) => t + (it.k === 'x' ? XV : 1), 0);
     const count = (arr) => ({ x: arr.filter((i) => i.k === 'x').length, n: arr.filter((i) => i.k === '1').length });

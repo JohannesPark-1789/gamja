@@ -3,6 +3,7 @@
   const { h, s } = M;
 
   const CSS = `
+.neg-q[hidden] { display: none; }
 .neg-axis { stroke: var(--ink); stroke-width: 2.5; }
 .neg-tick { stroke: var(--ink); stroke-width: 1.5; }
 .neg-num { font: 16px var(--font-math); fill: var(--muted); text-anchor: middle; }
@@ -114,7 +115,7 @@
     const walkBtn = h('button', { class: 'btn primary', type: 'button' }, '걷기!');
     const turnBtn = h('button', { class: 'btn', type: 'button' }, '↺ 뒤로 돌기');
     const resetBtn = h('button', { class: 'btn ghost', type: 'button' }, '0으로');
-    const q = h('div', { class: 'checkpoint', hidden: true });
+    const q = h('div', { class: 'checkpoint neg-q', hidden: true });
     const facing = () => Math.sign(b) * (turns % 2 ? -1 : 1);
     const a = () => (turns % 2 ? -n : n);
 

@@ -3,6 +3,7 @@
   const { h, s } = M;
 
   const CSS = `
+.eqp-q[hidden] { display: none; }
 .eqp-beam { stroke: var(--ink); stroke-width: 6; stroke-linecap: round; }
 .eqp-stand { fill: var(--line); stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
 .eqp-pivot { fill: var(--hi); stroke: var(--card); stroke-width: 2; }
@@ -165,7 +166,7 @@
     const TRAY = [150, 286, 120, 42];
     svg.append(g);
     const readout = h('div', { class: 'readout' });
-    const q = h('div', { class: 'checkpoint', hidden: true });
+    const q = h('div', { class: 'checkpoint eqp-q', hidden: true });
     let angle = 0;
 
     const render = (deg) => {

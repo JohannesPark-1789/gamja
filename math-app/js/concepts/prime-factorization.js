@@ -3,6 +3,7 @@
   const { h, s } = M;
 
   const CSS = `
+.pf-q[hidden] { display: none; }
 .pf-edge { stroke: var(--muted); stroke-width: 2; }
 .pf-node circle { fill: var(--card); stroke: var(--ink); stroke-width: 2.5; }
 .pf-node text { font: 600 20px var(--font-math); fill: var(--ink); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
@@ -116,7 +117,7 @@
     const undoBtn = h('button', { class: 'btn ghost', type: 'button' }, '한 칸 되돌리기');
     const resetBtn = h('button', { class: 'btn ghost', type: 'button' }, '다른 방법으로 다시');
     const numRow = h('div', { class: 'pf-nums' }, h('span', { class: 'muted small' }, '키울 수'));
-    const q = h('div', { class: 'checkpoint', hidden: true });
+    const q = h('div', { class: 'checkpoint pf-q', hidden: true });
 
     const leaves = (n, out = []) => (n.kids ? n.kids.forEach((k) => leaves(k, out)) : out.push(n), out);
     const sig = (n) => (n.kids ? `(${sig(n.kids[0])},${sig(n.kids[1])})` : String(n.v));

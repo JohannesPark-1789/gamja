@@ -3,6 +3,7 @@
   const { h, s } = M;
 
   const CSS = `
+.alg-q[hidden] { display: none; }
 .alg-stick { stroke-width: 6; stroke-linecap: round; }
 .alg-stick.k { stroke: var(--C); }
 .alg-stick.g0 { stroke: var(--A); }
@@ -98,7 +99,7 @@
     const grab = s('circle', { r: 18, class: 'alg-grab handle' });
     svg.append(layer, grab);
     const readout = h('div', { class: 'readout' });
-    const q = h('div', { class: 'checkpoint', hidden: true });
+    const q = h('div', { class: 'checkpoint alg-q', hidden: true });
     const HOME = [58, 212];
     let bagBoxes = [];
     let xOut = null;
