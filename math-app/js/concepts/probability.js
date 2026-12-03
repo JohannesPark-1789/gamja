@@ -11,7 +11,7 @@
 .prb-shadow { fill: var(--line); opacity: .6; }
 .prb-grid line { stroke: var(--grid); stroke-width: 1; }
 .prb-ax { stroke: var(--muted); stroke-width: 1.5; }
-.prb-lbl { font-size: 11px; fill: var(--muted); }
+.prb-lbl { font-size: 13px; fill: var(--muted); }
 .prb-theory { stroke: var(--hi); stroke-width: 2; stroke-dasharray: 6 5; }
 .prb-path { fill: none; stroke: var(--C); stroke-width: 2.5; stroke-linejoin: round; }
 .prb-btns { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -26,7 +26,8 @@
 .prb-bar { fill: var(--fill-a); stroke: var(--A); stroke-width: 1.5; }
 .prb-bar.tgt { fill: var(--fill-c); stroke: var(--C); stroke-width: 2.5; }
 .prb-sim { fill: var(--hi); stroke: var(--card); stroke-width: 1.5; }
-.prb-blbl { font: 600 12px var(--font-math); text-anchor: middle; fill: var(--muted); }
+.prb-blbl { font: 600 14px var(--font-math); text-anchor: middle; fill: var(--muted); }
+.prb-blbl.in { fill: var(--A); font-weight: 700; }
 .prb-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .prb-chip { font: 600 16px var(--font-math); min-width: 44px; min-height: 44px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
 .prb-chip.on { border-color: var(--C); background: var(--fill-c); }
@@ -94,7 +95,7 @@
     let face = 6,
       rot = 0,
       busy = false;
-    const dsvg = s('svg', { viewBox: '0 0 200 160', role: 'img', 'aria-label': '끌어서 던지는 주사위' });
+    const dsvg = s('svg', { viewBox: '-40 0 280 160', role: 'img', 'aria-label': '끌어서 던지는 주사위' });
     const dg = s('g', { class: 'prb-grab' });
     dsvg.append(s('ellipse', { cx: 100, cy: 146, rx: 60, ry: 7, class: 'prb-shadow' }), dg);
     let pos = [100, 76];
@@ -246,7 +247,7 @@
 
     el.append(
       h('p', { class: 'lead' }, '주사위를 던졌을 때 6이 나올 가능성은 얼마일까? 직접 던져서 6이 나온 비율을 재 보자.'),
-      h('div', { class: 'split' }, h('div', { class: 'controls' }, h('figure', { class: 'fig' }, dsvg), btns, readout, meter), h('figure', { class: 'fig' }, chart)),
+      h('div', { class: 'split' }, h('div', { class: 'controls' }, h('figure', { class: 'fig' }, dsvg), btns, meter), h('div', { class: 'controls' }, h('figure', { class: 'fig' }, chart), readout)),
       q
     );
     drawDie();
@@ -307,7 +308,7 @@
           return [
             s('rect', { x: BX(k), y: BY(WAYS[k]), width: 28, height: WAYS[k] * 22, rx: 3, class: 'prb-bar' + (k === target ? ' tgt' : '') }),
             s('text', { x: BX(k) + 14, y: 176, class: 'prb-blbl' }, k),
-            s('text', { x: BX(k) + 14, y: BY(WAYS[k]) - 5, class: 'prb-blbl' }, WAYS[k]),
+            s('text', { x: BX(k) + 14, y: 155, class: 'prb-blbl in' }, WAYS[k]),
             sim ? s('circle', { cx: BX(k) + 14, cy: BY((sim[k] / sim.n) * 36), r: 6, class: 'prb-sim' }) : '',
           ];
         }),

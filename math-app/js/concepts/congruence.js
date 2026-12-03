@@ -91,8 +91,11 @@
     const g = s('g');
     svg.append(g);
     function draw() {
-      const sh = 50 * t;
-      const sq = [[30 + sh, 40], [170 + sh, 40], [170, 160], [30, 160]];
+      // 변의 길이(120)는 그대로, 옆 막대만 기울어짐
+      const th = 0.45 * t;
+      const sh = 120 * Math.sin(th),
+        top = 160 - 120 * Math.cos(th);
+      const sq = [[30 + sh, top], [170 + sh, top], [170, 160], [30, 160]];
       const tri = [[320, 40], [390, 160], [250, 160]];
       put(
         g,
@@ -100,7 +103,7 @@
         sq.map((p) => s('circle', { cx: p[0], cy: p[1], r: 6, class: 'cg-joint' })),
         s('polygon', { points: pts(tri), class: 'cg-frame' }),
         tri.map((p) => s('circle', { cx: p[0], cy: p[1], r: 6, class: 'cg-joint' })),
-        t > 0 ? [s('line', { x1: 0 + sh - 20, y1: 40, x2: 22 + sh, y2: 40, class: 'cg-push' }), s('line', { x1: 230, y1: 52, x2: 296, y2: 52, class: 'cg-push' })] : '',
+        t > 0.4 ? [s('line', { x1: sh - 20, y1: top, x2: 22 + sh, y2: top, class: 'cg-push' }), s('line', { x1: 230, y1: 52, x2: 296, y2: 52, class: 'cg-push' })] : '',
         s('text', { x: 100, y: 190, class: 'cg-cap' }, t > 0.5 ? '찌그러졌어!' : '사각형 틀'),
         s('text', { x: 320, y: 190, class: 'cg-cap' }, t > 0.5 ? '꿈쩍도 안 해' : '삼각형 틀')
       );
