@@ -82,7 +82,8 @@
         { class: 'lesson-head' },
         h('a', { class: 'back', href: '#map' }, '← 개념 지도'),
         h('div', { class: 'lesson-title' }, h('span', { class: 'code' }, `Lv ${meta.level} · ${meta.no}`), h('h1', null, meta.title)),
-        badgeSlot
+        badgeSlot,
+        M.fullscreenButton()
       ),
       tabs,
       stage,

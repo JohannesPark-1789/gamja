@@ -399,6 +399,20 @@ svg polygon, svg rect, svg line, svg path, svg circle, svg polyline { vector-eff
 .problem.solved { animation: pop .35s ease-out; }
 @keyframes pop { 50% { transform: scale(1.015); } }
 @media (prefers-reduced-motion: reduce) { .potato, .problem.solved { animation: none !important; } }
+
+/* ───── 아이패드 전체 화면 · 배율 1 ───── */
+html { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html:fullscreen, html:-webkit-full-screen { width: 100%; height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; background: var(--paper); }
+:fullscreen::backdrop { background: var(--paper); }
+html:fullscreen body, html:-webkit-full-screen body { min-height: 100%; }
+.fs-btn {
+  font: 600 15px/1 var(--font-ui); min-height: 44px; padding: 0 16px; border-radius: 999px; cursor: pointer;
+  border: 1.5px solid var(--line); background: var(--card); color: var(--ink); white-space: nowrap;
+}
+.fs-btn[aria-pressed="true"] { border-color: var(--ink); }
+.brand .fs-btn { margin-left: auto; align-self: center; }
+.fig svg.illus { max-width: 560px; margin-inline: auto; }
+@media (min-width: 900px) { body { font-size: 18px; } .lead { font-size: 20px; } .say-bubble { font-size: 17px; } }
 </style>
 
 <main id="app"><p class="muted">불러오는 중…</p></main>

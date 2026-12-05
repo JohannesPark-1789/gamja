@@ -73,7 +73,7 @@
         h(
           'div',
           { class: 'hero-say' },
-          h('div', { class: 'brand' }, h('h1', null, `${M.NAME} 수학`), h('p', { class: 'tagline' }, '외우지 말고, 왜 그런지 알아내기.')),
+          h('div', { class: 'brand' }, h('h1', null, `${M.NAME} 수학`), h('p', { class: 'tagline' }, '외우지 말고, 왜 그런지 알아내기.'), M.fullscreenButton()),
           M.say(greeting(nextUp), M.streak() >= 2 ? 'stamp' : 'hello', 'hero'),
           h(
             'div',

@@ -28,6 +28,67 @@
   M.say = (text, mood = 'happy', cls = '') =>
     h('div', { class: 'say ' + cls }, h('div', { class: 'say-pt' }, M.potato(mood, 58)), h('p', { class: 'say-bubble', html: text }));
 
+
+  /* ───────── 아이패드 전체 화면 ─────────
+     claude.ai 화면 틀이 전체 화면을 허용한다(allow="fullscreen"). 버튼을 누르면 앱만 화면 가득 보인다.
+     한 번 켜 두면 다음에 열 때 첫 터치에서 다시 전체 화면으로 들어간다. */
+  const root = document.documentElement;
+  const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement || null;
+  const fsCan = () => !!(root.requestFullscreen || root.webkitRequestFullscreen) && (document.fullscreenEnabled !== false || document.webkitFullscreenEnabled);
+  const FS_KEY = 'mathnote.fullscreen';
+  const fsPref = (v) => {
+    try {
+      if (v === undefined) return localStorage.getItem(FS_KEY) === '1';
+      localStorage.setItem(FS_KEY, v ? '1' : '0');
+    } catch (e) {}
+  };
+  M.enterFullscreen = () => {
+    const req = root.requestFullscreen || root.webkitRequestFullscreen;
+    if (!req) return Promise.reject(new Error('unsupported'));
+    try {
+      const r = req.call(root, { navigationUI: 'hide' });
+      return r && r.then ? r : Promise.resolve();
+    } catch (e) {
+      return Promise.reject(e);
+    }
+  };
+  M.exitFullscreen = () => {
+    const ex = document.exitFullscreen || document.webkitExitFullscreen;
+    if (ex && fsEl()) ex.call(document);
+  };
+  M.fullscreenButton = () => {
+    if (!fsCan()) return '';
+    const b = h('button', { class: 'fs-btn', type: 'button' });
+    const paint = () => {
+      const on = !!fsEl();
+      b.textContent = on ? '전체 화면 끄기' : '전체 화면';
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    };
+    b.addEventListener('click', () => {
+      if (fsEl()) {
+        fsPref(false);
+        M.exitFullscreen();
+      } else {
+        fsPref(true);
+        M.enterFullscreen().catch(() => M.toast('여기서는 전체 화면이 안 돼. Safari에서 링크를 열어 봐.', 'oops'));
+      }
+    });
+    document.addEventListener('fullscreenchange', paint);
+    document.addEventListener('webkitfullscreenchange', paint);
+    paint();
+    return b;
+  };
+  // 전체 화면을 켜 둔 적이 있으면, 처음 탭할 때 다시 들어간다 (브라우저는 터치가 있어야 허락한다)
+  if (fsCan()) {
+    const again = () => {
+      if (fsPref() && !fsEl()) M.enterFullscreen().catch(() => {});
+    };
+    document.addEventListener('click', again, { capture: true, once: true });
+  }
+  // 배율은 항상 1: 두 손가락 확대·두 번 탭 확대를 막는다 (iPad Safari)
+  ['gesturestart', 'gesturechange'].forEach((ev) => document.addEventListener(ev, (e) => e.preventDefault(), { passive: false }));
+  document.addEventListener('touchmove', (e) => { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
+
   /* ───────── 색종이 ───────── */
   M.confetti = (count = 70, origin) => {
     if (M.reducedMotion()) return;
