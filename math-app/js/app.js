@@ -119,7 +119,7 @@
     const id = location.hash.slice(1);
     if (M.concepts[id]) M.renderLesson(app, id);
     else renderMap();
-    window.scrollTo(0, 0);
+    M.scrollToTop();
   }
 
   M.progress.load();

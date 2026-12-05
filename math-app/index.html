@@ -402,9 +402,17 @@ svg polygon, svg rect, svg line, svg path, svg circle, svg polyline { vector-eff
 
 /* ───── 아이패드 전체 화면 · 배율 1 ───── */
 html { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-html:fullscreen, html:-webkit-full-screen { width: 100%; height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; background: var(--paper); }
+body:fullscreen {
+  width: 100%; height: 100%; overflow-y: auto; overflow-x: hidden;
+  overscroll-behavior: contain; -webkit-overflow-scrolling: touch; background-color: var(--paper);
+}
+body:-webkit-full-screen {
+  width: 100%; height: 100%; overflow-y: auto; overflow-x: hidden;
+  overscroll-behavior: contain; -webkit-overflow-scrolling: touch; background-color: var(--paper);
+}
+body:fullscreen #app { min-height: calc(100% + 4px); }
+body:-webkit-full-screen #app { min-height: calc(100% + 4px); }
 :fullscreen::backdrop { background: var(--paper); }
-html:fullscreen body, html:-webkit-full-screen body { min-height: 100%; }
 .fs-btn {
   font: 600 15px/1 var(--font-ui); min-height: 44px; padding: 0 16px; border-radius: 999px; cursor: pointer;
   border: 1.5px solid var(--line); background: var(--card); color: var(--ink); white-space: nowrap;
